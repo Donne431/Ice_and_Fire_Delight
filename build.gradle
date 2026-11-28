@@ -8,12 +8,6 @@ plugins {
 version = mod_version
 group = mod_group_id
 
-//base {
-////    archivesName = "${mod_id}-forge-1.20.1"
-////    archivesName = "${mod_id}-forge-1.20.1-${mod_snapshot}"
-//    archivesName = "${mod_id}-forge-1.20.1-${mod_alt_snapshot}"
-//}
-
 import java.time.LocalDate
 import java.time.temporal.IsoFields
 
@@ -25,11 +19,7 @@ def autoSnapshot = "${yearYY}w${weekWW}"
 
 base {
     archivesName = "${mod_id}-forge-1.20.1"
-//    archivesName = "${mod_id}-forge-1.20.1-${autoSnapshot}${snapshot_letter}"
-
-// Previous attempt for comforter mod snapshot file names
-//    archivesName = "${mod_id}-forge-1.20.1-${mod_snapshot}"
-//    archivesName = "${mod_id}-forge-1.20.1-${mod_alt_snapshot}"
+//    archivesName = "${mod_id}-forge-1.20.1-${autoSnapshot}${snapshot_letter}" // Thing for easier making snapshots
 }
 
 
@@ -38,15 +28,14 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 tasks.register('copyJarToCustomPlaces', Copy) {
     group = 'build'
-    description = 'Сохраняет готовый JAR в несколько мест.'
+    description = 'Saves launch-ready JAR in additional folders.'
 
     from tasks.named('jar')
 
     into file("${projectDir}/build/libs")
-    into file("${rootDir}/../Versions/.forge 1.20.1")
+    into file("${rootDir}/../Versions/.forge 1.20.1") // Sorry guys for this, but i'm too lazy to every time before commit deleting this
 }
 
-// Делаем так, чтобы при обычном build эта задача тоже выполнялась
 tasks.named('build') {
     finalizedBy tasks.named('copyJarToCustomPlaces')
 }
@@ -202,7 +191,7 @@ dependencies {
     implementation fg.deobf("curse.maven:iafel-1330036:9190832")
 
     // Original code of Ice and Fire Delight || I need this, so i'm not have to switch Intelij Idea for freaking seeing source code of og, because i'm already tired of doing this shit. Btw, sorry for bad English :3
-    implementation fg.deobf(files('libs/source-og-iafd.jar'))
+    implementation fg.deobf(files('libs/source-og-iafd.jar')) // Maybe later I'll delete this part, but for now it will be here
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

@@ -1,7 +1,3 @@
-
-/*
-*	MCreator note: This file will be REGENERATED on each build.
-*/
 package net.donne431.ice_and_fire_delight.registry;
 
 import net.minecraft.world.entity.npc.VillagerProfession;

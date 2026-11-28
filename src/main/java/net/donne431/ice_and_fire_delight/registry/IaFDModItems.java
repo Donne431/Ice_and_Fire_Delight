@@ -154,25 +154,10 @@ public class IaFDModItems { // Btw, I'm used Farmer's Delight ModItems (decompil
         return (new Item.Properties()).food(food).rarity(Rarity.RARE).stacksTo(16).craftRemainder(IaFDModItems.EMPTY_GLASS.get());
     }
 
-    // Instead of vanilla Item class need use classes from Farmer's Delight:
+    // Reminder: instead of vanilla Item class need use classes from Farmer's Delight:
     // ConsumableItem - food, which when eat gives you effect(s); (default - hasPotionEffectTooltip - true);
     // DrinkableItem - food or drinks, that you, em, drinks; (default - hasPotionEffectTooltip - false; so you need don't forget to write "true");
     // PlaceableItem - pies or another food, that you can place;
-    // Well, I'm only now see, that my comments looks like AI comments... fuck :/
-    // But I will not change them, anyway nobody will look up the code.
-
-    /**
-     * Я ИЗ БУДУЩЕГО, НЕ ЗАБУДЬ СЛЕДУЮЩИЕ ЗАДАЧИ:ъ
-     * <p>
-     * ЗАМЕНИТЬ Item КЛАСС НА Farmer's Delight ВАРИАНТЫ / Ну либо тупо дублировать те классы для большей независимости кода +
-     * ДОБАВИТЬ ЭФФЕКТЫ ПРИ УПОТРЕБЛЕНИИ ЕДЫ/НАПИТКОВ +
-     * НЕ ЗАБУДЬ ПРО НОЖИ! +
-     * НЕ ЗАБУДЬ ПРО ПИРОГИ! ? Хз шо я имел ввиду, поэтому допустим +
-     * НЕ ЗАБУДЬ ПРО ОСОБЕННЫЕ ПРЕДМЕТЫ! +
-     * НЕ ЗАБУДЬ ДОБАВИТЬ TOOLTIPS ПРОДУКЦИИ ИЗ МИРМИКСОВ +, ЯДОВИТОМУ СУПУ +, МЯСУ ГИДРЫ +, ВОЗМОЖНО COOL SANDWICH +, НОЖАМ +
-     * НЕ ЗАБУДЬ СДЕЛАТЬ РЕБАЛАНС В {@link net.donne431.ice_and_fire_delight.registry.FoodValues} +
-     * НЕ ЗАБУДЬ ПРО LANG ФАЙЛЫ!
-     */
 
     static {
         ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, "ice_and_fire_delight");
